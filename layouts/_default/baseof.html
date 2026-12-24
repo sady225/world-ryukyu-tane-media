@@ -1,95 +1,23 @@
 <!DOCTYPE html>
-  <html lang="{{ .Site.Language.Lang }}">
-  <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ block "title" . }}{{ .Site.Title }}{{ end }}</title>
-  <meta name="description" content="{{ block "description" . }}{{ .Site.Params.description }}{{ end }}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Sans:wght@400;700&display=swap" 
-  rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css">
-  </head>
-  <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="/" class="site-title">
-        <span class="logo-main">琉球のタネ</span>
-        <span class="logo-sub">Ryukyu no Tane</span>
-      </a>
-      <nav class="lang-nav">
-        <a href="/ja/" class="{{ if eq .Site.Language.Lang `ja` }}active{{ end }}">JP</a>
-        <a href="/en/" class="{{ if eq .Site.Language.Lang `en` }}active{{ end }}">EN</a>
-        <a href="/es/" class="{{ if eq .Site.Language.Lang `es` }}active{{ end }}">ES</a>
-        <a href="/pt/" class="{{ if eq .Site.Language.Lang `pt` }}active{{ end }}">PT</a>
-      </nav>
-    </div>
-    <nav class="series-nav">
-      <a href="/{{ .Site.Language.Lang }}/series-a/">📚 子どもと学び</a>
-      <a href="/{{ .Site.Language.Lang }}/series-b/">🏛 制度と保障</a>
-      <a href="/{{ .Site.Language.Lang }}/series-c/">🔍 貧困の構造</a>
-      <a href="/{{ .Site.Language.Lang }}/series-d/">🗺 社会資源</a>
-      <a href="/{{ .Site.Language.Lang }}/series-e/">📝 現場ノート</a>
-      <a href="/{{ .Site.Language.Lang }}/series-f/">🎙 沖縄の記憶</a>
-    </nav>
-  </header>
-
-  <div class="ui-controls">
-    <button class="ui-toggle" id="uiToggle" title="表示設定">⚙️ </button>
-    <div class="ui-panel" id="uiPanel">
-      <p class="ui-label">文字サイズ</p>
-      <div class="ui-row">
-        <button onclick="changeFontSize(-1)">A-</button>
-        <button onclick="changeFontSize(0)">標準</button>
-        <button onclick="changeFontSize(1)">A+</button>
-      </div>
-      <p class="ui-label">カラー</p>
-      <div class="ui-row">
-        <button onclick="changeTheme('default')" class="theme-btn default">標準</button>
-        <button onclick="changeTheme('dark')" class="theme-btn dark">ダーク</button>
-        <button onclick="changeTheme('warm')" class="theme-btn warm">温かみ</button>
-      </div>
-    </div>
+<html lang="{{ .Site.Language.Lang }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{ if not .IsHome }}{{ .Title }} – {{ end }}{{ .Site.Title }}</title>
+<link rel="stylesheet" href="{{ "css/news.css" | relURL }}"></head>
+<body><div class="wrap">
+<header>
+  <div class="brand"><span class="logo"></span><a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a></div>
+  <div class="rule"></div>
+  <div class="sub"><p class="tagline">{{ .Site.Params.description }}</p>
+    <ul class="nav">
+      <li><a href="https://news.ryukyu-tane.com/faq/">☎️お問合せ</a></li>
+      <li><a href="http://tea-under.club">🏠 子どもの勉強</a></li>
+      <li><a href="https://news.ryukyu-tane.com/about-us/">🌱運営について</a></li>
+      <li><a href="https://news.ryukyu-tane.com/learning/">✏️子育て勉強会</a></li>
+      <li><a href="https://news.ryukyu-tane.com/category/キャリア教育/">👨‍👩‍👦 社会教育サービス</a></li>
+    </ul>
   </div>
-  
-  <main class="main-content">
-  {{ block "main" . }}{{ end }}
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <p class="footer-copy">© 2026 株式会社琉球のタネ / Ryukyu no Tane, Inc. — Naha, Okinawa, Japan</p>
-      <p class="footer-desc">沖縄の現場から見えるリアルを、世界へ届ける</p>
-      <p class="site-switch">
-        現在：<strong>Hugo版</strong> ／
-        <a href="https://world2.ryukyu-tane.com/ja/">Astro版（試験中）に切り替える →</a>
-      </p>
-    </div>
-  </footer>
-  
-  <script>
-    var sizes = [14, 16, 18, 20];
-    var sizeIdx = parseInt(localStorage.getItem('fontSize') || '1');
-
-    function changeFontSize(dir) {
-      if (dir === 0) sizeIdx = 1;
-      else sizeIdx = Math.max(0, Math.min(sizes.length - 1, sizeIdx + dir));
-      document.body.style.fontSize = sizes[sizeIdx] + 'px';
-      localStorage.setItem('fontSize', sizeIdx);
-    }
-  
-    function changeTheme(theme) {
-      document.body.setAttribute('data-theme', theme);
-      localStorage.setItem('theme', theme);
-    }
-  
-    document.body.style.fontSize = sizes[sizeIdx] + 'px';
-    document.body.setAttribute('data-theme', localStorage.getItem('theme') || 'default');
-
-    document.getElementById('uiToggle').addEventListener('click', function() {
-      document.getElementById('uiPanel').classList.toggle('open');
-    });
-  </script>
-
-  </body>
-  </html>
+</header>
+<main>{{ block "main" . }}{{ end }}</main>
+<footer>確認用の試験版です。本番のサイトではありません。</footer>
+</div></body></html>
