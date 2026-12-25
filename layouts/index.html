@@ -2,7 +2,7 @@
 <div class="tiles">
 {{ range where .Site.RegularPages "Section" "posts" }}
 <article class="tile">
-  {{ $link := .RelPermalink }}{{ with .Params.image }}<a href="{{ $link }}" class="thumb"><img src="{{ . }}" alt=""></a>{{ end }}
+  {{ $link := .RelPermalink }}{{ with .Params.image }}<a href="{{ $link }}" class="thumb"><img src="{{ . }}" alt="" loading="lazy"></a>{{ end }}
   <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
   <p class="excerpt">{{ .Params.excerpt }}</p>
   <p class="tags">{{ range $i, $t := .Params.tags }}{{ if $i }}・{{ end }}#{{ $t }}{{ end }}</p>

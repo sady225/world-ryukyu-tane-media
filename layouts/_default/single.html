@@ -1,7 +1,7 @@
 {{ define "main" }}
 <article class="single">
   <h1>{{ .Title }}</h1>
-  <p class="meta">{{ .Date.Format "2006年1月2日" }}{{ with .Params.categories }} / {{ delimit . "、" }}{{ end }}</p>
+  {{ if eq .Section "posts" }}<p class="meta">{{ .Date.Format "2006年1月2日" }}{{ with .Params.categories }} / {{ delimit . "、" }}{{ end }}</p>{{ end }}
   {{ with .Params.image }}<p class="hero"><img src="{{ . }}" alt=""></p>{{ end }}
   <div class="body">{{ .Content }}</div>
 </article>

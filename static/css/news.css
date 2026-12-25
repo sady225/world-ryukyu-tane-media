@@ -35,3 +35,10 @@ footer{border-top:1px solid #000;padding:20px 0 40px;margin-top:60px;font-size:1
  .tagline,.nav{float:none;width:100%}.nav li{width:50%}.sub{padding-bottom:30px}
  .tile{width:100%;margin:0 0 40px}.single h1{font-size:26px}.body iframe{height:200px}
 }
+/* 2026-12-25: 貼り付けた本文が画面の外にはみ出さないようにする */
+.single,.tile,.tags{overflow-wrap:anywhere;word-break:break-word}
+.body img,.body video,.body iframe,.body embed,.body figure,.body div,.body blockquote,.body table{max-width:100%!important}
+.body img{height:auto!important}
+.body table{display:block;overflow-x:auto}
+.body pre{white-space:pre-wrap}
+@media (max-width:700px){.body [style*="padding-left"]{padding-left:0!important}}
