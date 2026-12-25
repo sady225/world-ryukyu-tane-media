@@ -1,4 +1,4 @@
-baseURL = "/"
+baseURL = "https://world.ryukyu-tane.com/"
 title = "News 琉球のタネ"
 defaultContentLanguage = "ja"
 defaultContentLanguageInSubdir = false

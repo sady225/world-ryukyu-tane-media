@@ -1,23 +1,31 @@
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.Lang }}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>{{ if not .IsHome }}{{ .Title }} – {{ end }}{{ .Site.Title }}</title>
+<title>{{ if not .IsHome }}{{ .Title | default .Params.title_en }} – {{ end }}{{ .Site.Title }}</title>
+<meta name="description" content="{{ .Site.Params.description }}">
+<link rel="icon" sizes="32x32" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="stylesheet" href="{{ "css/news.css" | relURL }}"></head>
 <body><div class="wrap">
 <header>
-  <div class="brand"><span class="logo"></span><a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a></div>
+  <div class="brand"><a href="{{ .Site.Home.RelPermalink }}"><img class="logo" src="/images/logo.png" width="117" height="104" alt="">{{ .Site.Title }}</a></div>
   <div class="rule"></div>
-  <div class="sub"><p class="tagline">{{ .Site.Params.description }}</p>
-    <ul class="nav">
+  <div class="sub">{{ with .Site.Params.description }}<p class="tagline">{{ . }}</p>{{ end }}
+    {{ if eq .Site.Language.Lang "ja" }}<ul class="nav">
       <li><a href="/faq/">☎️お問合せ</a></li>
       <li><a href="http://tea-under.club">🏠 子どもの勉強</a></li>
       <li><a href="/about-us/">🌱運営について</a></li>
       <li><a href="/learning/">✏️子育て勉強会</a></li>
       <li><a href="/category/キャリア教育/">👨‍👩‍👦 社会教育サービス</a></li>
-    </ul>
+      <li><a href="/world/">🌏 WORLDの記事</a></li>
+    </ul>{{ else }}<ul class="nav">
+      <li><a href="/">日本語</a></li>
+      <li><a href="/en/">English</a></li>
+      <li><a href="/es/">Español</a></li>
+      <li><a href="/pt/">Português</a></li>
+    </ul>{{ end }}
   </div>
 </header>
 <main>{{ block "main" . }}{{ end }}</main>
-<footer>確認用の試験版です。本番のサイトではありません。</footer>
+<footer>© 2026 株式会社琉球のタネ / Ryukyu no Tane, Inc. — Naha, Okinawa, Japan</footer>
 </div></body></html>

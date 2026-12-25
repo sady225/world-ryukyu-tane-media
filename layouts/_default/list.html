@@ -1,1 +1,1 @@
-{{ define "main" }}<article class="single"><h1>{{ .Title }}</h1>{{ .Content }}<ul>{{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul></article>{{ end }}
+{{ define "main" }}<article class="single"><h1>{{ .Title }}</h1>{{ .Content }}<ul>{{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title | default .Params.title_en }}</a></li>{{ end }}</ul></article>{{ end }}

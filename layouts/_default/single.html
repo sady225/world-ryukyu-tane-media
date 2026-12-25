@@ -1,8 +1,18 @@
 {{ define "main" }}
+{{ $world := hasPrefix .Section "series-" }}
 <article class="single">
-  <h1>{{ .Title }}</h1>
+  <h1>{{ .Title | default .Params.title_en }}</h1>
   {{ if eq .Section "posts" }}<p class="meta">{{ .Date.Format "2006年1月2日" }}{{ with .Params.categories }} / {{ delimit . "、" }}{{ end }}</p>{{ end }}
+  {{ if $world }}
+  {{ with .Params.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}
+  <p class="meta"><a href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.Title }}</a> / {{ .Date.Format "2006-01-02" }}{{ range .Translations }} / <a href="{{ .RelPermalink }}">{{ .Language.LanguageName }}</a>{{ end }}</p>
+  {{ end }}
   {{ with .Params.image }}<p class="hero"><img src="{{ . }}" alt=""></p>{{ end }}
   <div class="body">{{ .Content }}</div>
+  {{ if $world }}
+  <div class="author-box"><p><strong>佐渡山 要 / Kaname Sadoyama</strong><br>株式会社琉球のタネ 代表 / アルパカすく〜る</p>
+  <p class="meta">※本記事は現場経験に基づく仮説・考察です。調査研究による実証ではありません。</p>
+  {{ with .Params.tags }}<p class="meta">{{ range $i, $t := . }}{{ if $i }}・{{ end }}#{{ $t }}{{ end }}</p>{{ end }}</div>
+  {{ end }}
 </article>
 {{ end }}

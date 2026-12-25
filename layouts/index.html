@@ -1,4 +1,8 @@
 {{ define "main" }}
+{{ if ne .Site.Language.Lang "ja" }}<div class="single"><ul class="world-list">
+{{ range .Site.RegularPages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a><br><span class="meta">{{ .Date.Format "2006-01-02" }}</span></li>
+{{ end }}</ul></div>
+{{ else }}
 <div class="tiles">
 {{ range where .Site.RegularPages "Section" "posts" }}
 <article class="tile">
@@ -9,4 +13,5 @@
 </article>
 {{ end }}
 </div>
+{{ end }}
 {{ end }}
