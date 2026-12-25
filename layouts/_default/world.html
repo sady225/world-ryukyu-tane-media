@@ -1,0 +1,11 @@
+{{ define "main" }}
+<article class="single"><h1>{{ .Title }}</h1>
+<p class="langs"><a href="/en/">English</a> ・ <a href="/es/">Español</a> ・ <a href="/pt/">Português</a></p>
+<div class="body">
+{{ range slice "series-a" "series-e" "series-f" }}{{ with site.GetPage . }}
+<h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+<ul>{{ range .RegularPages }}<li><a href="{{ .RelPermalink }}">{{ .Title | default .Params.title_en }}</a></li>{{ end }}</ul>
+{{ end }}{{ end }}
+</div>
+</article>
+{{ end }}

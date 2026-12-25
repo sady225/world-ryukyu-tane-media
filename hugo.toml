@@ -1,40 +1,27 @@
 baseURL = "https://world.ryukyu-tane.com/"
-title = "琉球のタネ"
+title = "News 琉球のタネ"
 defaultContentLanguage = "ja"
-defaultContentLanguageInSubdir = true
-
-[languages]
-  [languages.ja]
-    languageName = "日本語"
-    weight = 1
-    title = "琉球のタネ"
-    [languages.ja.params]
-      description = "沖縄の現場から見えるリアルを、世界へ届ける"
-  [languages.en]
-    languageName = "English"
-    weight = 2
-    title = "Ryukyu no Tane"
-    [languages.en.params]
-      description = "Real Okinawa, from the field to the world"
-  [languages.es]
-    languageName = "Español"
-    weight = 3
-    title = "Ryukyu no Tane"
-    [languages.es.params]
-      description = "Okinawa real, desde el campo al mundo"
-  [languages.pt]
-    languageName = "Português"
-    weight = 4
-    title = "Ryukyu no Tane"
-    [languages.pt.params]
-      description = "Okinawa real, do campo para o mundo"
-
-[taxonomies]
-  series = "series"
-  tag = "tags"
-  category = "categories"
-
-[params]
-  author = "佐渡山 要 / Kaname Sadoyama"
-  since = "2026"
-# theme = "ryukyu" (Moved to root layouts)
+defaultContentLanguageInSubdir = false
+hasCJKLanguage = true
+disableKinds = ["taxonomy", "term"]
+[languages.ja]
+  contentDir = "content/ja"
+  languageName = "日本語"
+  weight = 1
+  [languages.ja.params]
+    description = "ひとり一人の「好き」「得意」が社会とつながる未来を"
+[languages.en]
+  contentDir = "content/en"
+  languageName = "English"
+  weight = 2
+  title = "Ryukyu no Tane"
+[languages.es]
+  contentDir = "content/es"
+  languageName = "Español"
+  weight = 3
+  title = "Ryukyu no Tane"
+[languages.pt]
+  contentDir = "content/pt"
+  languageName = "Português"
+  weight = 4
+  title = "Ryukyu no Tane"

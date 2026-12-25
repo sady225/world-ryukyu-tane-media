@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="single"><h1>{{ .Title }}</h1></div>
+<div class="tiles">
+{{ range where (where site.RegularPages "Section" "posts") (printf "Params.%s" .Params.term_key) "intersect" (slice .Params.term) }}
+<article class="tile">
+  {{ $link := .RelPermalink }}{{ with .Params.image }}<a href="{{ $link }}" class="thumb"><img src="{{ . }}" alt="" loading="lazy"></a>{{ end }}
+  <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  <p class="excerpt">{{ .Params.excerpt }}</p>
+</article>
+{{ end }}
+</div>
+{{ end }}
