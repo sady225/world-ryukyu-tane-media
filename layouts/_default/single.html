@@ -7,7 +7,16 @@
   {{ with .Params.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}
   <p class="meta"><a href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.Title }}</a> / {{ .Date.Format "2006-01-02" }}{{ range .Translations }} / <a href="{{ .RelPermalink }}">{{ .Language.LanguageName }}</a>{{ end }}</p>
   {{ end }}
-  {{ with .Params.image }}<p class="hero"><img src="{{ . }}" alt=""></p>{{ end }}
+  {{/* 本文に同じ画像があるページでは、上の大きい画像を出さない */}}
+  {{ with .Params.image }}
+    {{ $show := not $.Params.hide_hero }}
+    {{ $size := `(-\d+x\d+|-scaled)(\.\w+)$` }}
+    {{ $name := replaceRE $size "$2" (path.Base (index (split . "?") 0)) }}
+    {{ range findRESubmatch `<img[^>]*?\ssrc="([^"]+)"` $.Content }}
+      {{ if eq $name (replaceRE $size "$2" (path.Base (index (split (index . 1) "?") 0))) }}{{ $show = false }}{{ end }}
+    {{ end }}
+    {{ if $show }}<p class="hero"><img src="{{ . }}" alt=""></p>{{ end }}
+  {{ end }}
   <div class="body">{{ .Content }}</div>
   {{ if $world }}
   <div class="author-box"><p><strong>佐渡山 要 / Kaname Sadoyama</strong><br>株式会社琉球のタネ 代表 / アルパカすく〜る</p>
