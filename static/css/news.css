@@ -43,3 +43,8 @@ footer{border-top:1px solid #000;padding:20px 0 40px;margin-top:60px;font-size:1
 .body pre{white-space:pre-wrap}
 @media (max-width:700px){.body [style*="padding-left"]{padding-left:0!important}}
 .world-list{list-style:none}.world-list li{margin-bottom:1.4em}.langs,.subtitle{margin-bottom:16px}.author-box{border-top:1px solid #ccc;margin-top:40px;padding-top:20px}
+/* 2026-12-26: 子育て勉強会ページの申込ボタンと折りたたみ */
+.body a.ulink,.body .recent a{text-decoration:underline}
+.body a.btn{display:inline-block;background:#000;color:#fff;font-weight:bold;padding:.4em 2.2em;border-radius:6px;margin:.4em 0}
+.body details{margin-bottom:1.2em}.body summary{cursor:pointer;font-weight:bold;border:1px solid #000;border-radius:6px;padding:.5em 1em;margin-bottom:1em}
+.body details ol{padding-left:1.4em}
